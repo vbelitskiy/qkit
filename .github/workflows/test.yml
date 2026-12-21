@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, so a numpy/pandas/scipy release that breaks qkit shows up without
+  # waiting for the next push. GitHub disables schedules after 60 days without
+  # repository activity; re-enable them on the Actions tab.
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: py${{ matrix.python }} / ${{ matrix.deps }} deps
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Oldest supported numpy/pandas/scipy (the pyproject.toml lower bounds).
+          - python: "3.12"
+            deps: oldest
+            extras: test
+            pins: "numpy==2.4.0 pandas==3.0.0 scipy==1.15.0"
+          # Newest releases, with the optional tqdm progress bars installed.
+          - python: "3.12"
+            deps: latest
+            extras: test,progress
+            pins: ""
+          - python: "3.13"
+            deps: latest
+            extras: test,progress
+            pins: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          if [ -n "${{ matrix.pins }}" ]; then pip install ${{ matrix.pins }}; fi
+          pip install -e ".[${{ matrix.extras }}]"
+
+      - name: Show versions
+        run: python -c "import numpy, pandas, scipy; print(numpy.__version__, pandas.__version__, scipy.__version__)"
+
+      - name: Test
+        run: pytest -q

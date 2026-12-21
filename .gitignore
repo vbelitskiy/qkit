@@ -1,0 +1,16 @@
+# python / env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+
+# local tooling
+.idea/
+.claude/
+
+# macOS
+.DS_Store

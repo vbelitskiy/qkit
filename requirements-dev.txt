@@ -1,0 +1,38 @@
+# Exact versions for development and local testing (pyproject.toml holds the
+# supported ranges). Install with:
+#   pip install -r requirements-dev.txt && pip install -e . --no-deps
+# Regenerate after a deliberate upgrade with:
+#   uv pip compile pyproject.toml --extra test --extra progress --universal \
+#     --python-version 3.12 --no-header -o requirements-dev.txt
+# and keep this header.
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via
+    #   pytest
+    #   tqdm
+iniconfig==2.3.1
+    # via pytest
+numpy==2.5.5
+    # via
+    #   qkit (pyproject.toml)
+    #   pandas
+    #   scipy
+packaging==26.4
+    # via pytest
+pandas==3.1.2
+    # via qkit (pyproject.toml)
+pluggy==1.7.0
+    # via pytest
+pygments==2.21.0
+    # via pytest
+pytest==9.2.0
+    # via qkit (pyproject.toml)
+python-dateutil==4.0.0
+    # via pandas
+scipy==1.18.1
+    # via qkit (pyproject.toml)
+tqdm==4.70.1
+    # via qkit (pyproject.toml)
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
